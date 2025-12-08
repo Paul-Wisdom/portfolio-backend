@@ -1,4 +1,5 @@
 import { Types } from "mongoose"
+import Experience from "./models/experience"
 
 export enum WorkType {
     "FULLTIME",
@@ -33,6 +34,7 @@ export interface User {
     email: string
     profilePhoto?: string | null
     about?: string | null
+    resume?: string | null
 };
 
 export interface Technology {
@@ -79,6 +81,11 @@ export type Project  = Omit<NewProject, 'technologies'> &{
     technologies: Types.ObjectId[]
 };
 
+type PopulatedProject = Omit<NewProject, 'technologies'> &{
+    id: string
+    links: Link[]
+    technologies: Technology[]
+};
 
 export interface Link{
     name: string
@@ -96,3 +103,15 @@ export interface Certification{
 };
 
 export type NewCertification = Omit<Certification, 'id'>;
+
+export interface UserProfile{
+    email: string
+    resume?: string | null
+    profilePhoto?: string | null
+    about?: string | null
+    technologies: Technology[]
+    socials: Social[]
+    projects: PopulatedProject[]
+    experiences: Experience[]
+    certifications: Certification[]
+}

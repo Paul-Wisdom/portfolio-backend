@@ -7,7 +7,7 @@ export const loginSchema = z.object({
 });
 
 export const technologyMutationSchema = z.object({
-    name: z.email(),
+    name: z.string(),
     logo: z.string()
 });
 
